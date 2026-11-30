@@ -1,30 +1,15 @@
 /**********************************************************************************************
 *
-*   raylib - Advance Game template
+*   Raylaba - Galaga Clone
 *
 *   Title Screen Functions Definitions (Init, Update, Draw, Unload)
-*
-*   Copyright (c) 2014-2022 Ramon Santamaria (@raysan5)
-*
-*   This software is provided "as-is", without any express or implied warranty. In no event
-*   will the authors be held liable for any damages arising from the use of this software.
-*
-*   Permission is granted to anyone to use this software for any purpose, including commercial
-*   applications, and to alter it and redistribute it freely, subject to the following restrictions:
-*
-*     1. The origin of this software must not be misrepresented; you must not claim that you
-*     wrote the original software. If you use this software in a product, an acknowledgment
-*     in the product documentation would be appreciated but is not required.
-*
-*     2. Altered source versions must be plainly marked as such, and must not be misrepresented
-*     as being the original software.
-*
-*     3. This notice may not be removed or altered from any source distribution.
 *
 **********************************************************************************************/
 
 #include "raylib.h"
 #include "screens.h"
+#include "galaga_assets.h"
+#include "galaga_starfield.h"
 
 //----------------------------------------------------------------------------------
 // Module Variables Definition (local)
@@ -33,48 +18,88 @@ static int framesCounter = 0;
 static int finishScreen = 0;
 
 //----------------------------------------------------------------------------------
+// Internal Helpers
+//----------------------------------------------------------------------------------
+static void DrawCenteredText(const char *text, int y, int fontSize, Color color)
+{
+    int textWidth = MeasureText(text, fontSize);
+    DrawText(text, (GetScreenWidth() - textWidth)/2, y, fontSize, color);
+}
+
+static void DrawLegendRow(Texture2D tex, int y, const char *label, const char *points, Color color)
+{
+    Rectangle src = { 0.0f, 0.0f, 16.0f, 16.0f };
+    Rectangle dst = { 130.0f, (float)y - 4.0f, 32.0f, 32.0f };
+    Vector2 origin = { 0.0f, 0.0f };
+    DrawTexturePro(tex, src, dst, origin, 0.0f, WHITE);
+
+    DrawText(label, 180, y + 2, 20, color);
+    DrawText(points, 330, y + 2, 20, YELLOW);
+}
+
+//----------------------------------------------------------------------------------
 // Title Screen Functions Definition
 //----------------------------------------------------------------------------------
-
-// Title Screen Initialization logic
 void InitTitleScreen(void)
 {
-    // TODO: Initialize TITLE screen variables here!
     framesCounter = 0;
     finishScreen = 0;
 }
 
-// Title Screen Update logic
 void UpdateTitleScreen(void)
 {
-    // TODO: Update TITLE screen variables here!
+    float dt = GetFrameTime();
+    framesCounter++;
 
-    // Press enter or tap to change to GAMEPLAY screen
-    if (IsKeyPressed(KEY_ENTER) || IsGestureDetected(GESTURE_TAP))
+    UpdateStarfield(dt, 1.0f);
+
+    if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE) || IsGestureDetected(GESTURE_TAP))
     {
-        //finishScreen = 1;   // OPTIONS
-        finishScreen = 2;   // GAMEPLAY
-        PlaySound(fxCoin);
+        finishScreen = 2;
+        PlaySound(galagaAssets.sfxStageStart);
     }
 }
 
-// Title Screen Draw logic
 void DrawTitleScreen(void)
 {
-    // TODO: Draw TITLE screen here!
-    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), GREEN);
-    Vector2 pos = { 20, 10 };
-    DrawTextEx(font, "TITLE SCREEN", pos, font.baseSize*3.0f, 4, DARKGREEN);
-    DrawText("PRESS ENTER or TAP to JUMP to GAMEPLAY SCREEN", 120, 220, 20, DARKGREEN);
+    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), (Color){ 6, 8, 18, 255 });
+    DrawStarfield();
+
+    // Top score header
+    DrawText("1UP", 48, 22, 20, RED);
+    DrawText(TextFormat("%06d", gameScore), 36, 46, 22, WHITE);
+
+    DrawCenteredText("HIGH SCORE", 22, 20, RED);
+    DrawCenteredText(TextFormat("%06d", gameHighScore), 46, 22, WHITE);
+
+    // Title Banner
+    DrawCenteredText("RAYLABA", 130, 68, (Color){ 64, 212, 255, 255 });
+    DrawCenteredText("ARCADE GALAGA CLONE", 205, 20, YELLOW);
+
+    // Enemy Score Legend
+    DrawCenteredText("- SCORE ADVANCE TABLE -", 275, 20, WHITE);
+    int animFrame = (framesCounter/18)%2;
+    DrawLegendRow(galagaAssets.bossHealthySprites[animFrame], 325, "BOSS GALAGA", "150 / 400", GREEN);
+    DrawLegendRow(galagaAssets.butterflySprites[animFrame], 375, "BUTTERFLY", " 80 / 160", (Color){ 255, 95, 95, 255 });
+    DrawLegendRow(galagaAssets.beeSprites[animFrame], 425, "BEE", " 50 / 100", YELLOW);
+
+    // Controls
+    DrawCenteredText("MOVE: ARROWS or WASD", 515, 18, LIGHTGRAY);
+    DrawCenteredText("FIRE: SPACE or Z     PAUSE: P", 545, 18, LIGHTGRAY);
+
+    // Blinking Start Prompt
+    if ((framesCounter/28)%2 == 0)
+    {
+        DrawCenteredText("PRESS ENTER OR SPACE TO START", 635, 22, SKYBLUE);
+    }
+
+    DrawCenteredText("RAYLIB C99 MVP", 710, 16, DARKGRAY);
 }
 
-// Title Screen Unload logic
 void UnloadTitleScreen(void)
 {
-    // TODO: Unload TITLE screen variables here!
 }
 
-// Title Screen should finish?
 int FinishTitleScreen(void)
 {
     return finishScreen;

@@ -39,6 +39,12 @@ extern Font font;
 extern Music music;
 extern Sound fxCoin;
 
+extern int gameScore;
+extern int gameHighScore;
+extern int gameStage;
+extern int gameShotsFired;
+extern int gameShotsHit;
+
 #ifdef __cplusplus
 extern "C" {            // Prevents name mangling of functions
 #endif

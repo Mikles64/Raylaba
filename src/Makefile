@@ -34,6 +34,8 @@ PROJECT_VERSION       ?= 1.0
 PROJECT_BUILD_PATH    ?= .
 PROJECT_SOURCE_FILES  ?= \
     raylib_game.c \
+    galaga_assets.c \
+    galaga_starfield.c \
     screen_logo.c \
     screen_title.c \
     screen_options.c \
