@@ -22,8 +22,8 @@ static int finishScreen = 0;
 //----------------------------------------------------------------------------------
 static void DrawCenteredResultText(const char *text, int y, int fontSize, Color color)
 {
-    int textWidth = MeasureText(text, fontSize);
-    DrawText(text, (GetScreenWidth() - textWidth)/2, y, fontSize, color);
+    Vector2 size = MeasureTextEx(font, text, (float)fontSize, GAME_FONT_SPACING);
+    DrawTextEx(font, text, (Vector2){ (GetScreenWidth() - size.x)/2.0f, (float)y }, (float)fontSize, GAME_FONT_SPACING, color);
 }
 
 //----------------------------------------------------------------------------------
@@ -66,23 +66,23 @@ void DrawEndingScreen(void)
     float hitRatio = 0.0f;
     if (gameShotsFired > 0) hitRatio = ((float)gameShotsHit/(float)gameShotsFired)*100.0f;
 
-    DrawText("FINAL SCORE", 110, 290, 22, SKYBLUE);
-    DrawText(TextFormat("%06d", gameScore), 340, 290, 22, WHITE);
+    DrawTextEx(font, "FINAL SCORE", (Vector2){ 110.0f, 290.0f }, 22.0f, GAME_FONT_SPACING, SKYBLUE);
+    DrawTextEx(font, TextFormat("%06d", gameScore), (Vector2){ 340.0f, 290.0f }, 22.0f, GAME_FONT_SPACING, WHITE);
 
-    DrawText("HIGH SCORE", 110, 335, 22, SKYBLUE);
-    DrawText(TextFormat("%06d", gameHighScore), 340, 335, 22, YELLOW);
+    DrawTextEx(font, "HIGH SCORE", (Vector2){ 110.0f, 335.0f }, 22.0f, GAME_FONT_SPACING, SKYBLUE);
+    DrawTextEx(font, TextFormat("%06d", gameHighScore), (Vector2){ 340.0f, 335.0f }, 22.0f, GAME_FONT_SPACING, YELLOW);
 
-    DrawText("STAGE REACHED", 110, 380, 22, SKYBLUE);
-    DrawText(TextFormat("%02d", gameStage), 340, 380, 22, WHITE);
+    DrawTextEx(font, "STAGE REACHED", (Vector2){ 110.0f, 380.0f }, 22.0f, GAME_FONT_SPACING, SKYBLUE);
+    DrawTextEx(font, TextFormat("%02d", gameStage), (Vector2){ 340.0f, 380.0f }, 22.0f, GAME_FONT_SPACING, WHITE);
 
-    DrawText("SHOTS FIRED", 110, 440, 22, LIGHTGRAY);
-    DrawText(TextFormat("%d", gameShotsFired), 340, 440, 22, WHITE);
+    DrawTextEx(font, "SHOTS FIRED", (Vector2){ 110.0f, 440.0f }, 22.0f, GAME_FONT_SPACING, LIGHTGRAY);
+    DrawTextEx(font, TextFormat("%d", gameShotsFired), (Vector2){ 340.0f, 440.0f }, 22.0f, GAME_FONT_SPACING, WHITE);
 
-    DrawText("NUMBER OF HITS", 110, 485, 22, LIGHTGRAY);
-    DrawText(TextFormat("%d", gameShotsHit), 340, 485, 22, WHITE);
+    DrawTextEx(font, "NUMBER OF HITS", (Vector2){ 110.0f, 485.0f }, 22.0f, GAME_FONT_SPACING, LIGHTGRAY);
+    DrawTextEx(font, TextFormat("%d", gameShotsHit), (Vector2){ 340.0f, 485.0f }, 22.0f, GAME_FONT_SPACING, WHITE);
 
-    DrawText("HIT-MISS RATIO", 110, 530, 22, LIGHTGRAY);
-    DrawText(TextFormat("%.1f %%", hitRatio), 340, 530, 22, GREEN);
+    DrawTextEx(font, "HIT-MISS RATIO", (Vector2){ 110.0f, 530.0f }, 22.0f, GAME_FONT_SPACING, LIGHTGRAY);
+    DrawTextEx(font, TextFormat("%.1f %%", hitRatio), (Vector2){ 340.0f, 530.0f }, 22.0f, GAME_FONT_SPACING, GREEN);
 
     if ((framesCounter/28)%2 == 0)
     {

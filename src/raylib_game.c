@@ -83,8 +83,16 @@ int main(void)
 
     InitAudioDevice();      // Initialize audio device
 
+    // Ensure working directory contains resources/ when launched from repo root
+    if (!DirectoryExists("resources"))
+    {
+        const char *appDir = GetApplicationDirectory();
+        if (DirectoryExists(TextFormat("%sresources", appDir))) ChangeDirectory(appDir);
+    }
+
     // Load global data (assets that must be available in all screens, i.e. font)
-    font = LoadFont("resources/mecha.png");
+    font = LoadFont("resources/AriW95000.fnt");
+    SetTextureFilter(font.texture, TEXTURE_FILTER_POINT);
     //music = LoadMusicStream("resources/ambient.ogg"); // TODO: Load music
     fxCoin = LoadSound("resources/coin.wav");
     InitStarfield(screenWidth, screenHeight);

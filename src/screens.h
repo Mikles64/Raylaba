@@ -39,6 +39,8 @@ extern Font font;
 extern Music music;
 extern Sound fxCoin;
 
+#define GAME_FONT_SPACING 2.0f
+
 extern int gameScore;
 extern int gameHighScore;
 extern int gameStage;

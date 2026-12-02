@@ -880,8 +880,8 @@ static Texture2D GetEnemyTexture(const Enemy *e, int frame)
 
 static void DrawCenteredBanner(const char *text, int y, int fontSize, Color color)
 {
-    int width = MeasureText(text, fontSize);
-    DrawText(text, (GetScreenWidth() - width)/2, y, fontSize, color);
+    Vector2 size = MeasureTextEx(font, text, (float)fontSize, GAME_FONT_SPACING);
+    DrawTextEx(font, text, (Vector2){ (GetScreenWidth() - size.x)/2.0f, (float)y }, (float)fontSize, GAME_FONT_SPACING, color);
 }
 
 static void DrawHUD(void)
@@ -890,16 +890,17 @@ static void DrawHUD(void)
     int screenH = GetScreenHeight();
 
     // Top bar
-    DrawText("1UP", 38, 12, 18, RED);
-    DrawText(TextFormat("%06d", gameScore), 26, 34, 22, WHITE);
+    DrawTextEx(font, "1UP", (Vector2){ 38.0f, 12.0f }, 18.0f, GAME_FONT_SPACING, RED);
+    DrawTextEx(font, TextFormat("%06d", gameScore), (Vector2){ 26.0f, 34.0f }, 22.0f, GAME_FONT_SPACING, WHITE);
 
-    int highTitleW = MeasureText("HIGH SCORE", 18);
-    DrawText("HIGH SCORE", (screenW - highTitleW)/2, 12, 18, RED);
-    int highValW = MeasureText(TextFormat("%06d", gameHighScore), 22);
-    DrawText(TextFormat("%06d", gameHighScore), (screenW - highValW)/2, 34, 22, WHITE);
+    Vector2 highTitleSize = MeasureTextEx(font, "HIGH SCORE", 18.0f, GAME_FONT_SPACING);
+    DrawTextEx(font, "HIGH SCORE", (Vector2){ (screenW - highTitleSize.x)/2.0f, 12.0f }, 18.0f, GAME_FONT_SPACING, RED);
+    const char *highValText = TextFormat("%06d", gameHighScore);
+    Vector2 highValSize = MeasureTextEx(font, highValText, 22.0f, GAME_FONT_SPACING);
+    DrawTextEx(font, highValText, (Vector2){ (screenW - highValSize.x)/2.0f, 34.0f }, 22.0f, GAME_FONT_SPACING, WHITE);
 
-    DrawText("STAGE", screenW - 96, 12, 18, SKYBLUE);
-    DrawText(TextFormat("%02d", gameStage), screenW - 72, 34, 22, YELLOW);
+    DrawTextEx(font, "STAGE", (Vector2){ (float)(screenW - 96), 12.0f }, 18.0f, GAME_FONT_SPACING, SKYBLUE);
+    DrawTextEx(font, TextFormat("%02d", gameStage), (Vector2){ (float)(screenW - 72), 34.0f }, 22.0f, GAME_FONT_SPACING, YELLOW);
 
     // Bottom bar: Lives on left (reserve ships excluding active fighter)
     int displayLives = playerLives - 1;
@@ -1148,9 +1149,9 @@ void DrawGameplayScreen(void)
         if (!popups[i].active) continue;
         float alpha = popups[i].timer/0.75f;
         if (alpha > 1.0f) alpha = 1.0f;
-        DrawText(TextFormat("%d", popups[i].points),
-                 (int)popups[i].position.x - 14, (int)popups[i].position.y - 8,
-                 16, Fade(popups[i].color, alpha));
+        DrawTextEx(font, TextFormat("%d", popups[i].points),
+                   (Vector2){ popups[i].position.x - 14.0f, popups[i].position.y - 8.0f },
+                   16.0f, GAME_FONT_SPACING, Fade(popups[i].color, alpha));
     }
 
     // Banners

@@ -22,8 +22,8 @@ static int finishScreen = 0;
 //----------------------------------------------------------------------------------
 static void DrawCenteredText(const char *text, int y, int fontSize, Color color)
 {
-    int textWidth = MeasureText(text, fontSize);
-    DrawText(text, (GetScreenWidth() - textWidth)/2, y, fontSize, color);
+    Vector2 size = MeasureTextEx(font, text, (float)fontSize, GAME_FONT_SPACING);
+    DrawTextEx(font, text, (Vector2){ (GetScreenWidth() - size.x)/2.0f, (float)y }, (float)fontSize, GAME_FONT_SPACING, color);
 }
 
 static void DrawLegendRow(Texture2D tex, int y, const char *label, const char *points, Color color)
@@ -33,8 +33,8 @@ static void DrawLegendRow(Texture2D tex, int y, const char *label, const char *p
     Vector2 origin = { 0.0f, 0.0f };
     DrawTexturePro(tex, src, dst, origin, 0.0f, WHITE);
 
-    DrawText(label, 180, y + 2, 20, color);
-    DrawText(points, 330, y + 2, 20, YELLOW);
+    DrawTextEx(font, label, (Vector2){ 180.0f, (float)(y + 2) }, 20.0f, GAME_FONT_SPACING, color);
+    DrawTextEx(font, points, (Vector2){ 330.0f, (float)(y + 2) }, 20.0f, GAME_FONT_SPACING, YELLOW);
 }
 
 //----------------------------------------------------------------------------------
@@ -66,8 +66,8 @@ void DrawTitleScreen(void)
     DrawStarfield();
 
     // Top score header
-    DrawText("1UP", 48, 22, 20, RED);
-    DrawText(TextFormat("%06d", gameScore), 36, 46, 22, WHITE);
+    DrawTextEx(font, "1UP", (Vector2){ 48.0f, 22.0f }, 20.0f, GAME_FONT_SPACING, RED);
+    DrawTextEx(font, TextFormat("%06d", gameScore), (Vector2){ 36.0f, 46.0f }, 22.0f, GAME_FONT_SPACING, WHITE);
 
     DrawCenteredText("HIGH SCORE", 22, 20, RED);
     DrawCenteredText(TextFormat("%06d", gameHighScore), 46, 22, WHITE);
